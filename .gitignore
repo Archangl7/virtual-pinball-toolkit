@@ -1,0 +1,25 @@
+node_modules/
+/tools/*
+!/tools/README.md
+pinball-config.json
+*.log
+__pycache__/
+
+# built tables and test runs
+TableMaker/tables/.extract/
+TableMaker/tables/*/build/
+TableMaker/tables/*/.work/
+
+# parts made from your own Visual Pinball (tools/import-vpx-parts.cjs)
+TableMaker/base/gamedata.json
+TableMaker/base/info.json
+TableMaker/base/materials.json
+TableMaker/base/templates/*.json
+
+# parts fetched from your own copy of the VPW example table (tools/import-vpw.cjs)
+TableMaker/modules/physics.vbs
+TableMaker/modules/fleep.vbs
+TableMaker/base/sounds/*.wav
+TableMaker/base/images/*.png
+TableMaker/base/images/*.hdr
+TableMaker/base/templates/BallShadow.obj

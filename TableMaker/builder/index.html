@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Table Builder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template:52px 1fr/190px 1fr 270px;font:15px/1.4 "Segoe UI",sans-serif;color:#1d2733;background:#e8edf2}
+header{grid-column:1/4;display:flex;gap:8px;align-items:center;padding:0 12px;background:#fff;border-bottom:1px solid #c9d2dc}
+header h1{font-size:17px;margin:0 8px 0 0}header .sp{flex:1}
+button,select,input{font:inherit;border:1px solid #aab6c3;border-radius:7px;background:#fff;color:inherit;padding:6px 11px}button{cursor:pointer}button:hover{background:#eef4fb}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6aa7f0}
+button.main{background:#1c62b7;color:#fff;border-color:#1c62b7}button.main:hover{background:#164f95}button:disabled{opacity:.45;cursor:default}
+#shelf,#side{background:#fff;padding:12px;overflow:auto}#shelf{border-right:1px solid #c9d2dc}#side{border-left:1px solid #c9d2dc}
+h2{font-size:14px;margin:0 0 8px}#shelf button{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:8px;touch-action:none;text-align:left}#shelf svg{width:40px;height:40px;flex:none}
+#board{position:relative;overflow:hidden}#table{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.part{cursor:move}.part.sel>*{stroke:#1267d6;stroke-width:5}.lock{opacity:.75}.handle{fill:#fff;stroke:#1267d6;stroke-width:4;cursor:crosshair}.mid{fill:#1267d6;opacity:.45;cursor:copy}
+label{display:grid;grid-template-columns:1fr 100px;align-items:center;margin:0 0 6px;font-size:14px}label input{width:100%;padding:4px 7px}.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.row button{padding:5px 9px;font-size:14px}
+#problems{list-style:none;margin:0;padding:0;font-size:14px}#problems li{padding:8px;border-radius:7px;margin:0 0 6px;background:#fdeaea;color:#7d1616;cursor:pointer}#problems li.w{background:#fff3d6;color:#694700}#problems li.ok{background:#e4f5e6;color:#1c5a26;cursor:default}
+#msg{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:9px 16px;border-radius:9px;max-width:80%;white-space:pre-wrap;max-height:50%;overflow:auto}#msg:empty{display:none}
+#zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}#ghost{position:fixed;pointer-events:none;width:60px;height:60px;transform:translate(-50%,-50%);z-index:9}
+dialog{border:1px solid #aab6c3;border-radius:12px;padding:20px;min-width:340px}dialog label{grid-template-columns:110px 1fr}.hint{font-size:13px;color:#536170}
+</style>
+<header><h1>Table Builder</h1><select id="tables" aria-label="Table"></select><button id="new">New</button><button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Y">Redo</button><span class="sp"></span><span id="state" class="hint" aria-live="polite"></span><button id="save">Save</button><button id="build" class="main">Build table</button><button id="play">Play</button></header>
+<nav id="shelf" aria-label="Parts"><h2>Drag a part onto the table</h2><div id="parts"></div><p class="hint">Grey parts are fixed for now: the cabinet, flippers and ramps.</p></nav>
+<main id="board"><svg id="table" aria-label="Playfield seen from above"></svg><div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit">Fit</button></div><div id="msg" role="status"></div></main>
+<aside id="side"><h2 id="pname">Nothing selected</h2><div id="props"></div><h2>Checks</h2><ul id="problems"></ul></aside>
+<dialog id="dlg"><form method="dialog"><h2>New table</h2><label>Name <input id="nname" required pattern="[a-z][a-z0-9_]*" maxlength="24" placeholder="my_table"></label><label>Start from <select id="nfrom"></select></label><p class="hint">Small letters, digits and _ only.</p><div class="row"><button class="main" value="ok">Create</button><button value="no" formnovalidate>Cancel</button></div></form></dialog>
+<script>
+'use strict';
+const $ = (i) => document.getElementById(i), svg = $('table'), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, ...k) => { const e = document.createElementNS(NS, t); for (const [n, v] of Object.entries(a)) e.setAttribute(n, v); e.append(...k); return e; };
+const api = async (n, b = {}) => { const r = await fetch('/api/' + n, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }), j = await r.json(); if (!r.ok) throw new Error(j.error); return j; };
+const rot = (x, y, d) => { const r = d * Math.PI / 180; return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
+const KINDS = {
+  bumpers: { label: 'Bumper', base: 'Bumper', make: { cap_material: 'Plastic White' }, props: [['radius', 'Size', 45], ['force', 'Kick', 7], ['score', 'Points', 100]], draw: (c) => [el('circle', { cx: c.x, cy: c.y, r: c.radius ?? 45, fill: '#d8433b', stroke: '#6d1712', 'stroke-width': 3 }), el('circle', { cx: c.x, cy: c.y, r: (c.radius ?? 45) * .55, fill: '#fff' })] },
+  targets: { label: 'Target', base: 'Target', make: { rotation: 20 }, props: [['rotation', 'Turn', 0], ['width', 'Width', 64], ['score', 'Points', 250]], draw: (c) => { const w = c.width ?? 64, d = c.depth ?? 32; return [el('rect', { x: c.x - w / 2, y: c.y - d / 2, width: w, height: d, fill: '#f3c32f', stroke: '#6b5200', 'stroke-width': 3, transform: `rotate(${c.rotation ?? 0} ${c.x} ${c.y})` })]; } },
+  drop_banks: { label: 'Drop targets', base: 'Drops', props: [['count', 'How many', 3], ['score', 'Points', 100], ['bonus', 'Bonus', 1000]], draw: (c) => { const n = c.count ?? (c.letters || 'xxx').length, [ax, ay] = c.from, [bx, by] = c.to, L = Math.hypot(bx - ax, by - ay) || 1; let nx = -(by - ay) / L, ny = (bx - ax) / L; const f = c.facing_point || [426, 1720]; if ((f[0] - ax) * nx + (f[1] - ay) * ny < 0) { nx = -nx; ny = -ny; } const o = c.offset ?? 40, a = Math.atan2(by - ay, bx - ax) * 180 / Math.PI, k = [el('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: '#8a4bc2', 'stroke-width': 8, 'stroke-dasharray': '10 8' })]; for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = ax + (bx - ax) * t + nx * o, y = ay + (by - ay) * t + ny * o; k.push(el('rect', { x: x - 18, y: y - 6, width: 36, height: 12, fill: '#b57be6', stroke: '#4e2277', 'stroke-width': 2, transform: `rotate(${a} ${x} ${y})` })); } return k; } },
+  rollovers: { label: 'Rollover', base: 'Rollover', props: [['radius', 'Size', 25], ['score', 'Points', 50]], draw: (c) => { const r = c.radius ?? 25, p = []; for (let i = 0; i < 10; i++) { const [x, y] = rot(0, -(i % 2 ? r * .45 : r), i * 36); p.push((c.x + x) + ',' + (c.y + y)); } return [el('polygon', { points: p.join(' '), fill: '#37a35a', stroke: '#12491f', 'stroke-width': 3 })]; } },
+  posts: { label: 'Post', base: 'Post', props: [['radius', 'Size', 10]], draw: (c) => [el('circle', { cx: c.x, cy: c.y, r: 24, fill: 'transparent', stroke: 'none' }), el('circle', { cx: c.x, cy: c.y, r: c.radius ?? 10, fill: '#30404f', stroke: '#111', 'stroke-width': 2 })] },
+  walls: { label: 'Wall', base: 'Wall', props: [['height', 'Height', 48]], draw: (c) => [el('polygon', { points: c.points.join(' '), fill: '#4d6070', stroke: '#1d2733', 'stroke-width': 3 })] },
+  discs: { label: 'Spinning disc', base: 'Disc', props: [['radius', 'Size', 38]], draw: (c) => [el('circle', { cx: c.x, cy: c.y, r: c.radius, fill: '#7bb7d8', stroke: '#1f5874', 'stroke-width': 3 })] },
+  gates: { label: 'Gate', base: 'Gate', props: [['length', 'Length', 100], ['closed_angle', 'Closed at', 40], ['open_angle', 'Open at', 0], ['open_after_points', 'Opens after', 10000]], draw: (c) => { const [x, y] = rot(0, -(c.length ?? 100), c.closed_angle ?? 40); return [el('line', { x1: c.pivot[0], y1: c.pivot[1], x2: c.pivot[0] + x, y2: c.pivot[1] + y, stroke: '#e07a1f', 'stroke-width': 13, 'stroke-linecap': 'round' })]; } },
+};
+const SHELF = ['bumpers', 'targets', 'drop_banks', 'rollovers', 'posts', 'walls', 'discs'], CABINET = /^(OuterRail\d*|LowerStop|ShooterDivider)$/;
+let L = null, name = '', mine = false, sel = null, fixed = {}, marks = [], dirty = false, past = [], future = [], view = { x: 0, y: 0, w: 952, h: 2164 }, timer, checkNo = 0;
+const say = (t, ms = 5000) => { $('msg').textContent = t; clearTimeout(say.t); if (ms) say.t = setTimeout(() => { $('msg').textContent = ''; }, ms); };
+const part = () => sel && (L[sel.kind] || []).find((c) => c.name === sel.name);
+const snap = (v, e) => (e && e.altKey ? Math.round(v) : Math.round(v / 5) * 5);
+const pos = (e) => { const m = svg.getScreenCTM().inverse(); return [e.clientX * m.a + m.e, e.clientY * m.d + m.f]; };
+
+function points(c) { return c.points ? c.points : c.from ? [c.from, c.to] : c.pivot ? [c.pivot] : null; }
+function shift(c, dx, dy) {
+  for (const p of points(c) || []) { p[0] += dx; p[1] += dy; }
+  if (c.x !== undefined) { c.x += dx; c.y += dy; }
+  if (c.test && c.test.from) { c.test.from[0] += dx; c.test.from[1] += dy; } // its test shot moves along
+  if (Array.isArray(c.stall_area)) c.stall_area = [c.stall_area[0] + dx, c.stall_area[1] + dy, c.stall_area[2] + dx, c.stall_area[3] + dy];
+}
+function centre(c) { const p = points(c); return p ? [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length] : [c.x, c.y]; }
+function remember() { past.push(JSON.stringify(L)); if (past.length > 200) past.shift(); future = []; }
+function changed() { dirty = true; draw(); props(); buttons(); clearTimeout(timer); timer = setTimeout(check, 150); }
+function step(a, b) { if (!a.length) return; b.push(JSON.stringify(L)); L = JSON.parse(a.pop()); if (!part()) sel = null; changed(); }
+function buttons() { $('undo').disabled = !past.length; $('redo').disabled = !future.length; $('save').disabled = !mine || !dirty; $('build').disabled = !mine; $('play').disabled = !mine; $('state').textContent = !L ? '' : !mine ? 'Look only. Press New to make a copy you can change.' : dirty ? 'Not saved yet' : 'Saved'; }
+
+function draw() {
+  svg.replaceChildren(); if (!L) return;
+  const W = L.table.width ?? 952, H = L.table.height;
+  svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
+  svg.append(el('rect', { x: 0, y: 0, width: W, height: H, fill: '#dcb986', stroke: '#7b5b2f', 'stroke-width': 4 }));
+  const g = el('g', { stroke: '#c4a06c', 'stroke-width': 1 }); for (let x = 100; x < W; x += 100) g.append(el('line', { x1: x, y1: 0, x2: x, y2: H })); for (let y = 100; y < H; y += 100) g.append(el('line', { x1: 0, y1: y, x2: W, y2: y })); svg.append(g);
+  const still = el('g', { class: 'lock', fill: '#8b97a3', stroke: '#5a6672', 'stroke-width': 2 });
+  for (const w of [...(L.walls || []).filter((c) => CABINET.test(c.name)), ...(fixed.walls || []), ...(L.slingshots || []), ...(fixed.slingshots || [])]) if (w.visible !== false) still.append(el('polygon', { points: w.points.join(' ') }));
+  for (const f of [...(L.flippers || []), ...(fixed.flippers || [])]) { const [x, y] = rot(0, -(f.length ?? 133), f.start_angle ?? (f.side === 'left' ? 120.5 : -120.5)); still.append(el('line', { x1: f.x, y1: f.y, x2: f.x + x, y2: f.y + y, stroke: '#a23a32', 'stroke-width': 26, 'stroke-linecap': 'round' })); }
+  if (fixed.drain) still.append(el('circle', { cx: fixed.drain.x, cy: fixed.drain.y, r: 30, fill: '#333' }));
+  still.append(el('circle', { cx: L.shooter.release.x, cy: L.shooter.release.y, r: 25, fill: '#f5f7f9', stroke: '#444' }));
+  svg.append(still);
+  for (const kind of ['walls', 'discs', 'rollovers', 'posts', 'gates', 'drop_banks', 'targets', 'bumpers']) for (const c of L[kind] || []) {
+    if (kind === 'walls' && CABINET.test(c.name)) continue;
+    const p = el('g', { class: 'part' + (sel && sel.name === c.name ? ' sel' : ''), 'data-kind': kind, 'data-name': c.name }, ...KINDS[kind].draw(c)); p.append(el('title', {}, `${KINDS[kind].label}: ${c.name}`)); svg.append(p);
+  }
+  for (const w of [...(L.wireforms || []), ...(L.ramps || [])]) { const q = w.path || w.points; if (q) svg.append(el('polyline', { points: q.map((p) => p[0] + ',' + p[1]).join(' '), fill: 'none', stroke: '#6f7c89', 'stroke-width': 44, 'stroke-linejoin': 'round', opacity: .35, 'pointer-events': 'none' })); }
+  for (const m of marks) svg.append(el('circle', { cx: m.at[0], cy: m.at[1], r: 44, fill: 'none', stroke: m.bad ? '#e01b1b' : '#e69a00', 'stroke-width': 8, 'pointer-events': 'none' }));
+  const c = part(), P = c && points(c);
+  if (P) P.forEach((p, i) => { if (sel.kind === 'walls') { const q = P[(i + 1) % P.length]; svg.append(el('circle', { class: 'mid', cx: (p[0] + q[0]) / 2, cy: (p[1] + q[1]) / 2, r: 8, 'data-mid': i }, el('title', {}, 'Drag to add a corner'))); } });
+  if (P && sel.kind !== 'gates') P.forEach((p, i) => svg.append(el('circle', { class: 'handle', cx: p[0], cy: p[1], r: 11, 'data-handle': i })));
+}
+function props() {
+  const c = part(), box = $('props'); box.replaceChildren(); $('pname').textContent = c ? `${KINDS[sel.kind].label}: ${c.name}` : 'Nothing selected'; if (!c) return;
+  for (const [k, t, d] of KINDS[sel.kind].props) { if (k === 'count' && c.letters) continue; const i = document.createElement('input'), l = document.createElement('label'); i.type = 'number'; i.value = c[k] ?? d; i.onchange = () => { const v = +i.value; if (i.value === '' || !Number.isFinite(v) || (['radius', 'width', 'length', 'height', 'count'].includes(k) && v < 1)) { i.value = c[k] ?? d; return say('That number is too small.'); } remember(); part()[k] = k === 'count' ? Math.round(v) : v; changed(); }; l.append(t, i); box.append(l); }
+  const row = document.createElement('div'); row.className = 'row';
+  for (const [t, f] of [['↺ Turn left', () => turn(-15)], ['Turn right ↻', () => turn(15)], ['Copy', copy], ['Mirror copy', mirror], ['Delete', del]]) { if (/Turn/.test(t) && !['walls', 'targets', 'drop_banks'].includes(sel.kind)) continue; const b = document.createElement('button'); b.textContent = t; b.onclick = f; row.append(b); }
+  box.append(row);
+}
+const names = () => new Set(Object.values(L).filter(Array.isArray).flat().map((c) => c && c.name).concat(['walls', 'slingshots', 'flippers'].flatMap((k) => (fixed[k] || []).map((c) => c.name))));
+function fresh(base) { const n = names(); let i = 1; while (n.has(base + i)) i++; return base + i; }
+function add(kind, x, y) {
+  remember(); const n = fresh(KINDS[kind].base), c = { name: n, ...(KINDS[kind].make || {}) };
+  if (kind === 'walls') c.points = [[x - 60, y - 30], [x + 60, y + 10], [x + 60, y + 30], [x - 60, y - 10]]; else if (kind === 'drop_banks') Object.assign(c, { from: [x - 75, y - 28], to: [x + 75, y + 28], count: 3, facing_point: [426, 1720] }); else Object.assign(c, { x, y });
+  if (kind === 'discs') c.radius = 38;
+  (L[kind] ||= []).push(c); sel = { kind, name: n }; changed();
+}
+function turn(d) { const c = part(); if (!c) return; remember(); if (sel.kind === 'targets') { let r = (c.rotation ?? 0) + d; c.rotation = r > 180 ? r - 360 : r <= -180 ? r + 360 : r; delete c.test; } else { const [cx, cy] = centre(c); for (const p of points(c)) { const [x, y] = rot(p[0] - cx, p[1] - cy, d); p[0] = Math.round((cx + x) * 10) / 10; p[1] = Math.round((cy + y) * 10) / 10; } } changed(); }
+function twin(c) { const t = structuredClone(c); t.name = fresh(c.name.replace(/\d+$/, '')); delete t.test; return t; }
+function copy() { const c = part(); if (!c) return; remember(); const t = twin(c); shift(t, 60, 60); L[sel.kind].push(t); sel.name = t.name; changed(); }
+function mirror() { const c = part(); if (!c) return; remember(); const t = twin(c), m = 2 * (L.table.mirror_x ?? 426); for (const p of points(t) || []) p[0] = m - p[0]; if (t.x !== undefined) t.x = m - t.x; if (t.rotation) t.rotation = -t.rotation; if (t.closed_angle) t.closed_angle = -t.closed_angle; if (t.open_angle) t.open_angle = -t.open_angle; if (t.facing_point) t.facing_point[0] = m - t.facing_point[0]; delete t.stall_area; L[sel.kind].push(t); sel.name = t.name; changed(); }
+function del() { const c = part(); if (!c) return; remember(); L[sel.kind] = L[sel.kind].filter((x) => x !== c); for (const s of L.switch_sets || []) s.members = s.members.filter((m) => m !== c.name); if (L.switch_sets) L.switch_sets = L.switch_sets.filter((s) => s.members.length); sel = null; changed(); }
+
+async function check() {
+  if (!L) return; const no = ++checkNo; let r; try { r = await api('check', { layout: L }); } catch (e) { r = { errors: [e.message], warnings: [], fixed }; }
+  if (no !== checkNo) return; if (r.fixed.walls) fixed = r.fixed; marks = []; const ul = $('problems'); ul.replaceChildren();
+  const plain = (t) => t.replace(/^PINCH (.*?): gap (\d+).*/, 'A ball can get stuck between $1 (gap $2). Close the gap (under 25) or open it up (56 or more).').replace(/^TIGHT (.*?): gap (\d+).*/, 'A ball only just fits between $1 (gap $2).').replace(/^TRAP a ball comes to rest at \(.*?\) against (.*?);.*/, 'A ball can come to rest against $1. Turn it a little so the ball rolls off, or close that spot.').replace(/^RAMP (.*?): slope (\d+)% is steep.*/, 'The ramp $1 is steep here ($2%), so a weak shot will roll back.');
+  for (const [list, bad] of [[r.errors, true], [r.warnings, false]]) for (const t of list) { const m = /\((-?\d+),\s*(-?\d+)\)/.exec(t), li = document.createElement('li'); if (!bad) li.className = 'w'; li.textContent = plain(t); if (m) { const at = [+m[1], +m[2]]; marks.push({ at, bad }); li.tabIndex = 0; const go = () => { view.w = 500; view.h = 500 * svg.clientHeight / svg.clientWidth; view.x = at[0] - view.w / 2; view.y = at[1] - view.h / 2; draw(); }; li.onclick = go; li.onkeydown = (e) => { if (e.key === 'Enter') go(); }; } ul.append(li); }
+  if (!ul.children.length) { const li = document.createElement('li'); li.className = 'ok'; li.textContent = 'No ball traps found.'; ul.append(li); } draw();
+}
+function fit() { const a = svg.clientWidth / svg.clientHeight, W = L.table.width ?? 952, H = L.table.height; view.h = H + 60; view.w = view.h * a; if (view.w < W + 60) { view.w = W + 60; view.h = view.w / a; } view.x = (W - view.w) / 2; view.y = (H - view.h) / 2; draw(); }
+function zoom(k, x = view.x + view.w / 2, y = view.y + view.h / 2) { const w = Math.min(8000, Math.max(200, view.w * k)), q = w / view.w; view.x = x - (x - view.x) * q; view.y = y - (y - view.y) * q; view.w = w; view.h *= q; draw(); }
+
+let drag = null;
+svg.addEventListener('pointerdown', (e) => {
+  if (!L || e.button) return; const t = e.target, at = pos(e), g = t.closest('.part'); svg.setPointerCapture(e.pointerId);
+  if (t.dataset.handle !== undefined || t.dataset.mid !== undefined) { const c = part(); drag = { point: +(t.dataset.handle ?? t.dataset.mid), insert: t.dataset.mid !== undefined, before: JSON.stringify(L), c }; } else if (g) { sel = { kind: g.dataset.kind, name: g.dataset.name }; drag = { move: true, last: at, c: part(), before: JSON.stringify(L), rest: [0, 0] }; draw(); props(); } else { drag = { pan: true, sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y }; }
+});
+svg.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  if (drag.pan) { const m = svg.getScreenCTM(); view.x = drag.vx - (e.clientX - drag.sx) / m.a; view.y = drag.vy - (e.clientY - drag.sy) / m.d; if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) drag.moved = true; return draw(); }
+  const at = pos(e);
+  if (drag.move) { drag.rest[0] += at[0] - drag.last[0]; drag.rest[1] += at[1] - drag.last[1]; drag.last = at; const q = e.altKey ? 1 : 5, dx = Math.round(drag.rest[0] / q) * q, dy = Math.round(drag.rest[1] / q) * q; if (dx || dy) { drag.rest[0] -= dx; drag.rest[1] -= dy; shift(drag.c, dx, dy); drag.moved = true; draw(); } } else { const P = points(drag.c); if (drag.insert) { P.splice(drag.point + 1, 0, [0, 0]); drag.point++; drag.insert = false; } P[drag.point][0] = snap(at[0], e); P[drag.point][1] = snap(at[1], e); drag.moved = true; draw(); }
+});
+const end = () => { if (!drag) return; const d = drag; drag = null; if (d.pan) { if (!d.moved) { sel = null; draw(); props(); } } else if (d.moved) { past.push(d.before); future = []; changed(); } };
+svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+svg.addEventListener('wheel', (e) => { e.preventDefault(); if (L) zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, ...pos(e)); }, { passive: false });
+for (const kind of SHELF) {
+  const b = document.createElement('button'), s = el('svg', { viewBox: kind === 'walls' ? '-70 -70 140 140' : kind === 'drop_banks' ? '-90 -70 180 180' : '-52 -52 104 104' });
+  s.append(...KINDS[kind].draw(kind === 'walls' ? { points: [[-60, -10], [60, -10], [60, 10], [-60, 10]] } : kind === 'drop_banks' ? { from: [-80, 0], to: [80, 0], count: 3, facing_point: [0, 900] } : { x: 0, y: 0, ...(kind === 'discs' ? { radius: 38 } : {}) })); b.append(s, KINDS[kind].label); $('parts').append(b);
+  let ghost = null, from = null;
+  b.onpointerdown = (e) => { if (!L || e.button) return; from = [e.clientX, e.clientY]; b.setPointerCapture(e.pointerId); };
+  b.onpointermove = (e) => { if (!from) return; if (!ghost && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) { ghost = s.cloneNode(true); ghost.id = 'ghost'; document.body.append(ghost); } if (ghost) { ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; } };
+  const over = (e, drop) => { if (ghost) { ghost.remove(); const r = svg.getBoundingClientRect(); if (drop && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) { const [x, y] = pos(e); if (x > 0 && y > 0 && x < (L.table.width ?? 952) && y < L.table.height) add(kind, snap(x, e), snap(y, e)); else say('Drop it on the table.'); } b.dataset.dragged = 1; } ghost = from = null; };
+  b.onpointerup = (e) => over(e, true); b.onpointercancel = (e) => over(e, false);
+  b.onclick = () => { if (b.dataset.dragged) { delete b.dataset.dragged; return; } if (L) add(kind, 425, 1200); };
+}
+addEventListener('keydown', (e) => {
+  if (/INPUT|SELECT/.test(e.target.tagName) || $('dlg').open || !L) return; const k = e.key.toLowerCase();
+  if (e.ctrlKey && k === 'z') { e.preventDefault(); step(past, future); } else if (e.ctrlKey && k === 'y') { e.preventDefault(); step(future, past); } else if (e.ctrlKey && k === 's') { e.preventDefault(); save(); } else if (k === 'delete' || k === 'backspace') { e.preventDefault(); del(); } else if (k === 'escape') { sel = null; draw(); props(); } else if (k.startsWith('arrow') && part()) { e.preventDefault(); remember(); const q = e.altKey ? 1 : 5; shift(part(), k === 'arrowleft' ? -q : k === 'arrowright' ? q : 0, k === 'arrowup' ? -q : k === 'arrowdown' ? q : 0); changed(); }
+});
+async function save() { if (!mine || !dirty) return true; const sent = JSON.stringify(L); try { await api('save', { name, layout: L }); if (JSON.stringify(L) === sent) dirty = false; buttons(); return true; } catch (e) { say(e.message, 0); return false; } }
+async function tables(pick) { const t = await api('list'); $('tables').replaceChildren(...t.map((x) => new Option(x.name + (x.ours ? '' : ' (look only)'), x.name))); $('nfrom').replaceChildren(new Option('An empty table', 'blank'), ...t.map((x) => new Option('A copy of ' + x.name, x.name))); const first = pick || (t.find((x) => x.ours) || t[0] || {}).name; if (first) await open(first); else $('dlg').showModal(); }
+async function open(n) { const r = await api('load', { name: n }); L = r.layout; mine = r.ours; name = n; $('tables').value = n; sel = null; past = []; future = []; dirty = false; fixed = {}; marks = []; fit(); props(); buttons(); await check(); }
+$('tables').onchange = async () => { const n = $('tables').value; if (dirty && !confirm('Leave without saving?')) { $('tables').value = name; return; } try { await open(n); } catch (e) { say(e.message, 0); } };
+$('new').onclick = () => $('dlg').showModal();
+$('dlg').onclose = async () => { if ($('dlg').returnValue !== 'ok') return; if (dirty && !confirm('Leave without saving?')) return; try { const r = await api('create', { name: $('nname').value.trim(), from: $('nfrom').value }); await tables(r.name); say('Drag parts from the left. The checks on the right tell you when a ball could get stuck.'); } catch (e) { say(e.message, 0); } };
+$('undo').onclick = () => step(past, future); $('redo').onclick = () => step(future, past); $('save').onclick = save; $('fit').onclick = () => L && fit(); $('zin').onclick = () => zoom(.8); $('zout').onclick = () => zoom(1.25);
+$('build').onclick = async () => { if (!(await save())) return; $('build').disabled = true; say('Building. This takes a few seconds.', 0); try { const r = await api('build', { name }); say(r.ok ? 'Built. Press Play to try it in Visual Pinball.' : /GEOMETRY ERRORS/.test(r.text) ? 'Not built: a ball could get stuck. Fix the red notes on the right first.' : 'Not built:\n' + r.text, r.ok ? 6000 : 0); } catch (e) { say(e.message, 0); } buttons(); };
+$('play').onclick = async () => { try { await api('play', { name }); say('Starting Visual Pinball.'); } catch (e) { say(e.message, 0); } };
+$('msg').onclick = () => { $('msg').textContent = ''; };
+addEventListener('resize', () => L && fit()); addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+tables().catch((e) => say(e.message, 0));
+</script></html>

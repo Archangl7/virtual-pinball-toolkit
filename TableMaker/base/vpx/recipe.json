@@ -1,0 +1,1574 @@
+{
+ "about": "What tools/import-vpx-parts.cjs takes from the tables that come with Visual Pinball X (assets/exampleTable.vpx and blankTable.vpx), and our own settings on top. Made by release/make-vpx-recipe.cjs.",
+ "files": {
+  "base/templates/Bumper.json": {
+   "from": "exampleTable/gameitems/Bumper.Bumper2.json",
+   "change": [
+    [
+     [
+      "Bumper",
+      "center",
+      "x"
+     ],
+     76.33595
+    ],
+    [
+     [
+      "Bumper",
+      "center",
+      "y"
+     ],
+     803.09894
+    ],
+    [
+     [
+      "Bumper",
+      "radius"
+     ],
+     49
+    ],
+    [
+     [
+      "Bumper",
+      "height_scale"
+     ],
+     80
+    ],
+    [
+     [
+      "Bumper",
+      "name"
+     ],
+     "Bumper001"
+    ]
+   ],
+   "check": "39d0fddd5dc9625d"
+  },
+  "base/templates/Flasher.json": {
+   "from": "exampleTable/gameitems/Flasher.AngleProtractor.json",
+   "change": [
+    [
+     [
+      "Flasher",
+      "height"
+     ],
+     0.2
+    ],
+    [
+     [
+      "Flasher",
+      "pos_x"
+     ],
+     0
+    ],
+    [
+     [
+      "Flasher",
+      "pos_y"
+     ],
+     0
+    ],
+    [
+     [
+      "Flasher",
+      "name"
+     ],
+     "Flasher"
+    ],
+    [
+     [
+      "Flasher",
+      "image_a"
+     ],
+     ""
+    ],
+    [
+     [
+      "Flasher",
+      "modulate_vs_add"
+     ],
+     0
+    ],
+    [
+     [
+      "Flasher",
+      "depth_bias"
+     ],
+     500
+    ],
+    [
+     [
+      "Flasher",
+      "image_alignment"
+     ],
+     "world"
+    ],
+    [
+     [
+      "Flasher",
+      "filter"
+     ],
+     "none"
+    ],
+    [
+     [
+      "Flasher",
+      "drag_points"
+     ],
+     []
+    ]
+   ],
+   "check": "607bba8fd522191a"
+  },
+  "base/templates/Flipper.LeftFlipper.json": {
+   "from": "blankTable/gameitems/Flipper.LeftFlipper.json",
+   "change": [
+    [
+     [
+      "Flipper",
+      "image"
+     ],
+     ""
+    ]
+   ],
+   "check": "7cff63fc3807717a"
+  },
+  "base/templates/Flipper.RightFlipper.json": {
+   "from": "blankTable/gameitems/Flipper.RightFlipper.json",
+   "change": [
+    [
+     [
+      "Flipper",
+      "image"
+     ],
+     ""
+    ]
+   ],
+   "check": "c932c09a4c022088"
+  },
+  "base/templates/Gate.json": {
+   "from": "exampleTable/gameitems/Gate.Gate.json",
+   "change": [
+    [
+     [
+      "Gate",
+      "center",
+      "x"
+     ],
+     892
+    ],
+    [
+     [
+      "Gate",
+      "center",
+      "y"
+     ],
+     360
+    ],
+    [
+     [
+      "Gate",
+      "length"
+     ],
+     70
+    ],
+    [
+     [
+      "Gate",
+      "rotation"
+     ],
+     0
+    ],
+    [
+     [
+      "Gate",
+      "elasticity"
+     ],
+     0.625
+    ],
+    [
+     [
+      "Gate",
+      "friction"
+     ],
+     0.3
+    ],
+    [
+     [
+      "Gate",
+      "name"
+     ],
+     "ShooterGate"
+    ]
+   ],
+   "check": "69f8a2e1a148dcaa"
+  },
+  "base/templates/HitTarget.json": {
+   "from": "exampleTable/gameitems/HitTarget.sw12.json",
+   "change": [
+    [
+     [
+      "HitTarget",
+      "position",
+      "x"
+     ],
+     69.39433
+    ],
+    [
+     [
+      "HitTarget",
+      "position",
+      "y"
+     ],
+     1234.2336
+    ],
+    [
+     [
+      "HitTarget",
+      "position",
+      "z"
+     ],
+     -10
+    ],
+    [
+     [
+      "HitTarget",
+      "size",
+      "x"
+     ],
+     33
+    ],
+    [
+     [
+      "HitTarget",
+      "size",
+      "y"
+     ],
+     33
+    ],
+    [
+     [
+      "HitTarget",
+      "size",
+      "z"
+     ],
+     33
+    ],
+    [
+     [
+      "HitTarget",
+      "rot_z"
+     ],
+     -68
+    ],
+    [
+     [
+      "HitTarget",
+      "image"
+     ],
+     "HitTargetLarge"
+    ],
+    [
+     [
+      "HitTarget",
+      "name"
+     ],
+     "sw24"
+    ],
+    [
+     [
+      "HitTarget",
+      "elasticity"
+     ],
+     0.35
+    ],
+    [
+     [
+      "HitTarget",
+      "disable_lighting_top"
+     ],
+     0
+    ],
+    [
+     [
+      "HitTarget",
+      "drop_speed"
+     ],
+     0.5
+    ],
+    [
+     [
+      "HitTarget",
+      "disable_lighting_top_old"
+     ]
+    ]
+   ],
+   "check": "8a88f3d415d1814d"
+  },
+  "base/templates/Kicker.BallRelease.json": {
+   "from": "exampleTable/gameitems/Kicker.BallRelease.json",
+   "change": [],
+   "check": "5ad7c089b43a203e"
+  },
+  "base/templates/Kicker.Drain.json": {
+   "from": "exampleTable/gameitems/Kicker.Drain.json",
+   "change": [],
+   "check": "7d6108b0bbe840ed"
+  },
+  "base/templates/Light.json": {
+   "from": "exampleTable/gameitems/Light.l1.json",
+   "change": [
+    [
+     [
+      "Light",
+      "center",
+      "x"
+     ],
+     555
+    ],
+    [
+     [
+      "Light",
+      "center",
+      "y"
+     ],
+     890
+    ],
+    [
+     [
+      "Light",
+      "height"
+     ],
+     1
+    ],
+    [
+     [
+      "Light",
+      "falloff_radius"
+     ],
+     12
+    ],
+    [
+     [
+      "Light",
+      "color"
+     ],
+     "#ffdc74"
+    ],
+    [
+     [
+      "Light",
+      "color2"
+     ],
+     "#fc8110"
+    ],
+    [
+     [
+      "Light",
+      "blink_interval"
+     ],
+     125
+    ],
+    [
+     [
+      "Light",
+      "intensity"
+     ],
+     3
+    ],
+    [
+     [
+      "Light",
+      "transmission_scale"
+     ],
+     0
+    ],
+    [
+     [
+      "Light",
+      "name"
+     ],
+     "AmberApproach"
+    ],
+    [
+     [
+      "Light",
+      "fade_speed_up"
+     ],
+     0.04
+    ],
+    [
+     [
+      "Light",
+      "fade_speed_down"
+     ],
+     0.04
+    ],
+    [
+     [
+      "Light",
+      "is_bulb_light"
+     ],
+     true
+    ],
+    [
+     [
+      "Light",
+      "has_static_bulb_mesh"
+     ],
+     false
+    ],
+    [
+     [
+      "Light",
+      "mesh_radius"
+     ],
+     0
+    ],
+    [
+     [
+      "Light",
+      "bulb_modulate_vs_add"
+     ],
+     1
+    ],
+    [
+     [
+      "Light",
+      "bulb_halo_height"
+     ],
+     1
+    ],
+    [
+     [
+      "Light",
+      "fader"
+     ],
+     "incandescent"
+    ],
+    [
+     [
+      "Light",
+      "drag_points"
+     ],
+     [
+      {
+       "x": 601,
+       "y": 945,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false
+      },
+      {
+       "x": 591.62744,
+       "y": 967.62744,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false
+      },
+      {
+       "x": 569,
+       "y": 977,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false
+      },
+      {
+       "x": 546.37256,
+       "y": 967.62744,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false
+      },
+      {
+       "x": 537,
+       "y": 945,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false
+      },
+      {
+       "x": 546.37256,
+       "y": 922.37256,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false
+      },
+      {
+       "x": 569,
+       "y": 913,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false
+      },
+      {
+       "x": 591.62744,
+       "y": 922.37256,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false
+      }
+     ]
+    ]
+   ],
+   "check": "6c6f72abc536c83e"
+  },
+  "base/templates/Material.BallShadow.json": {
+   "from": "exampleTable/materials.json",
+   "pick": "BallShadow",
+   "change": [
+    [
+     [
+      "name"
+     ],
+     "BallShadow0"
+    ],
+    [
+     [
+      "glossy_image_lerp"
+     ],
+     0
+    ],
+    [
+     [
+      "opacity"
+     ],
+     0.7
+    ]
+   ],
+   "check": "200b9112a3ce4be5"
+  },
+  "base/templates/Plunger.Plunger.json": {
+   "from": "blankTable/gameitems/Plunger.Plunger.json",
+   "change": [
+    [
+     [
+      "Plunger",
+      "image"
+     ],
+     ""
+    ]
+   ],
+   "check": "90af419dbd5841fe"
+  },
+  "base/templates/Primitive.BallShadow.json": {
+   "from": "exampleTable/gameitems/Primitive.BallShadow1.json",
+   "change": [
+    [
+     [
+      "Primitive",
+      "position",
+      "x"
+     ],
+     600.30975
+    ],
+    [
+     [
+      "Primitive",
+      "position",
+      "y"
+     ],
+     2092
+    ],
+    [
+     [
+      "Primitive",
+      "position",
+      "z"
+     ],
+     0
+    ],
+    [
+     [
+      "Primitive",
+      "size",
+      "x"
+     ],
+     5
+    ],
+    [
+     [
+      "Primitive",
+      "size",
+      "y"
+     ],
+     4.5
+    ],
+    [
+     [
+      "Primitive",
+      "name"
+     ],
+     "BallShadow0"
+    ],
+    [
+     [
+      "Primitive",
+      "is_visible"
+     ],
+     false
+    ],
+    [
+     [
+      "Primitive",
+      "disable_lighting_top"
+     ],
+     0
+    ],
+    [
+     [
+      "Primitive",
+      "min_aa_bound"
+     ],
+     null
+    ],
+    [
+     [
+      "Primitive",
+      "max_aa_bound"
+     ],
+     null
+    ],
+    [
+     [
+      "Primitive",
+      "depth_bias"
+     ],
+     -10000
+    ],
+    [
+     [
+      "Primitive",
+      "disable_lighting_top_old"
+     ]
+    ]
+   ],
+   "check": "cd0303bc04fd5422"
+  },
+  "base/templates/Primitive.json": {
+   "from": "exampleTable/gameitems/Primitive.Peg.json",
+   "change": [
+    [
+     [
+      "Primitive",
+      "position",
+      "x"
+     ],
+     196
+    ],
+    [
+     [
+      "Primitive",
+      "position",
+      "y"
+     ],
+     1320
+    ],
+    [
+     [
+      "Primitive",
+      "size",
+      "x"
+     ],
+     10
+    ],
+    [
+     [
+      "Primitive",
+      "size",
+      "y"
+     ],
+     10
+    ],
+    [
+     [
+      "Primitive",
+      "size",
+      "z"
+     ],
+     10
+    ],
+    [
+     [
+      "Primitive",
+      "sides"
+     ],
+     32
+    ],
+    [
+     [
+      "Primitive",
+      "name"
+     ],
+     "Template"
+    ],
+    [
+     [
+      "Primitive",
+      "material"
+     ],
+     ""
+    ],
+    [
+     [
+      "Primitive",
+      "elasticity"
+     ],
+     0.42
+    ],
+    [
+     [
+      "Primitive",
+      "elasticity_falloff"
+     ],
+     0
+    ],
+    [
+     [
+      "Primitive",
+      "disable_lighting_top"
+     ],
+     0
+    ],
+    [
+     [
+      "Primitive",
+      "is_reflection_enabled"
+     ],
+     false
+    ],
+    [
+     [
+      "Primitive",
+      "backfaces_enabled"
+     ],
+     true
+    ],
+    [
+     [
+      "Primitive",
+      "min_aa_bound"
+     ],
+     null
+    ],
+    [
+     [
+      "Primitive",
+      "max_aa_bound"
+     ],
+     null
+    ],
+    [
+     [
+      "Primitive",
+      "mesh_file_name"
+     ],
+     null
+    ],
+    [
+     [
+      "Primitive",
+      "disable_lighting_top_old"
+     ]
+    ]
+   ],
+   "check": "a093c7101f8a99ee"
+  },
+  "base/templates/Ramp.json": {
+   "from": "exampleTable/gameitems/Ramp.ApronCardDx.json",
+   "change": [
+    [
+     [
+      "Ramp",
+      "height_bottom"
+     ],
+     0
+    ],
+    [
+     [
+      "Ramp",
+      "height_top"
+     ],
+     72
+    ],
+    [
+     [
+      "Ramp",
+      "width_bottom"
+     ],
+     100
+    ],
+    [
+     [
+      "Ramp",
+      "width_top"
+     ],
+     82
+    ],
+    [
+     [
+      "Ramp",
+      "material"
+     ],
+     "Ramp Blue"
+    ],
+    [
+     [
+      "Ramp",
+      "name"
+     ],
+     "Ramp_RightReturn"
+    ],
+    [
+     [
+      "Ramp",
+      "left_wall_height"
+     ],
+     42
+    ],
+    [
+     [
+      "Ramp",
+      "right_wall_height"
+     ],
+     42
+    ],
+    [
+     [
+      "Ramp",
+      "left_wall_height_visible"
+     ],
+     19
+    ],
+    [
+     [
+      "Ramp",
+      "right_wall_height_visible"
+     ],
+     19
+    ],
+    [
+     [
+      "Ramp",
+      "elasticity"
+     ],
+     0.36
+    ],
+    [
+     [
+      "Ramp",
+      "friction"
+     ],
+     0.055
+    ],
+    [
+     [
+      "Ramp",
+      "is_collidable"
+     ],
+     true
+    ],
+    [
+     [
+      "Ramp",
+      "wire_diameter"
+     ],
+     8
+    ],
+    [
+     [
+      "Ramp",
+      "drag_points"
+     ],
+     [
+      {
+       "x": 187,
+       "y": 1060,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 187,
+       "y": 760,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 190,
+       "y": 525,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 220,
+       "y": 368,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 282,
+       "y": 260,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 390,
+       "y": 226,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 502,
+       "y": 232,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 625,
+       "y": 257,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 712,
+       "y": 322,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 753,
+       "y": 430,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 752,
+       "y": 615,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 751,
+       "y": 755,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 751,
+       "y": 885,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 743,
+       "y": 1015,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 1,
+       "editor_layer_name": "Physics",
+       "editor_layer_visibility": true
+      }
+     ]
+    ]
+   ],
+   "check": "5c6ddcae133a5cbf"
+  },
+  "base/templates/Rubber.json": {
+   "from": "exampleTable/gameitems/Rubber.Pin3.json",
+   "change": [
+    [
+     [
+      "Rubber",
+      "height"
+     ],
+     30.5
+    ],
+    [
+     [
+      "Rubber",
+      "thickness"
+     ],
+     12
+    ],
+    [
+     [
+      "Rubber",
+      "material"
+     ],
+     "Rubber Black"
+    ],
+    [
+     [
+      "Rubber",
+      "name"
+     ],
+     "Pin003"
+    ],
+    [
+     [
+      "Rubber",
+      "drag_points"
+     ],
+     [
+      {
+       "x": 791.36115,
+       "y": 1489.2177,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 786.20624,
+       "y": 1491.3529,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 784.07117,
+       "y": 1496.5077,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 786.20624,
+       "y": 1501.6625,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 791.36115,
+       "y": 1503.7977,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 796.5159,
+       "y": 1501.6625,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 798.6511,
+       "y": 1496.5077,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 796.5159,
+       "y": 1491.3529,
+       "z": 0,
+       "smooth": true,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      }
+     ]
+    ]
+   ],
+   "check": "351f5ceeab55f642"
+  },
+  "base/templates/Spinner.json": {
+   "from": "exampleTable/gameitems/Spinner.Spinner.json",
+   "change": [
+    [
+     [
+      "Spinner",
+      "center",
+      "x"
+     ],
+     0
+    ],
+    [
+     [
+      "Spinner",
+      "center",
+      "y"
+     ],
+     0
+    ],
+    [
+     [
+      "Spinner",
+      "rotation"
+     ],
+     0
+    ],
+    [
+     [
+      "Spinner",
+      "length"
+     ],
+     80
+    ],
+    [
+     [
+      "Spinner",
+      "damping"
+     ],
+     0.9879
+    ],
+    [
+     [
+      "Spinner",
+      "material"
+     ],
+     "Metal"
+    ],
+    [
+     [
+      "Spinner",
+      "image"
+     ],
+     ""
+    ]
+   ],
+   "check": "ad29bd6eafe5f00f"
+  },
+  "base/templates/Timer.json": {
+   "from": "exampleTable/gameitems/Timer.RollingTimer.json",
+   "change": [
+    [
+     [
+      "Timer",
+      "center",
+      "x"
+     ],
+     40
+    ],
+    [
+     [
+      "Timer",
+      "center",
+      "y"
+     ],
+     40
+    ],
+    [
+     [
+      "Timer",
+      "name"
+     ],
+     "CorTimer"
+    ]
+   ],
+   "check": "17fbebbbb6b0be0b"
+  },
+  "base/templates/Trigger.json": {
+   "from": "exampleTable/gameitems/Trigger.StartBallControl.json",
+   "change": [
+    [
+     [
+      "Trigger",
+      "center",
+      "x"
+     ],
+     306.8788
+    ],
+    [
+     [
+      "Trigger",
+      "center",
+      "y"
+     ],
+     1759.91
+    ],
+    [
+     [
+      "Trigger",
+      "radius"
+     ],
+     30
+    ],
+    [
+     [
+      "Trigger",
+      "is_enabled"
+     ],
+     false
+    ],
+    [
+     [
+      "Trigger",
+      "name"
+     ],
+     "CradleLeft"
+    ],
+    [
+     [
+      "Trigger",
+      "shape"
+     ],
+     "star"
+    ],
+    [
+     [
+      "Trigger",
+      "drag_points"
+     ],
+     [
+      {
+       "x": 276.87872,
+       "y": 1729.91,
+       "z": 0,
+       "smooth": false,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 276.87872,
+       "y": 1789.91,
+       "z": 0,
+       "smooth": false,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 336.87875,
+       "y": 1789.91,
+       "z": 0,
+       "smooth": false,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      },
+      {
+       "x": 336.87875,
+       "y": 1729.91,
+       "z": 0,
+       "smooth": false,
+       "is_slingshot": false,
+       "has_auto_texture": true,
+       "tex_coord": 0,
+       "is_locked": false,
+       "editor_layer": 0,
+       "editor_layer_name": "",
+       "editor_layer_visibility": true
+      }
+     ]
+    ]
+   ],
+   "check": "8a7e44a182fbf0ae"
+  },
+  "base/templates/Wall.LeftSlingShot.json": {
+   "from": "exampleTable/gameitems/Wall.LeftSlingShot.json",
+   "change": [],
+   "check": "cf7d065a07f703b5"
+  },
+  "base/gamedata.json": {
+   "from": "exampleTable/gamedata.json",
+   "change": [
+    [
+     [
+      "bg_view_vertical_offset_fullscreen"
+     ],
+     0
+    ],
+    [
+     [
+      "bg_window_top_z_offset_fullscreen"
+     ],
+     258.54193
+    ]
+   ],
+   "check": "e218ee83bc84cd0b"
+  },
+  "base/info.json": {
+   "from": "exampleTable/info.json",
+   "change": [
+    [
+     [
+      "table_save_rev"
+     ],
+     "17"
+    ],
+    [
+     [
+      "table_save_date"
+     ],
+     "Sun Sep  3 09:10:33 2023"
+    ]
+   ],
+   "check": "4d819b73562d0b13"
+  },
+  "base/materials.json": {
+   "list": [
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "a_physics_Rubbers",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "BallShadow",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Default",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Metal",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Metal0.2",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Metal0.8",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "ombra",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Opacity80",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Peg",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Plastic",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Plastic Cobalt Blue",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Plastic White",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Plastic with an image",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Plastic with opaque image",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "PlasticTrigger",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Playfield",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Red Rubber",
+     "change": []
+    },
+    {
+     "from": "exampleTable/materials.json",
+     "pick": "Rubber White",
+     "change": []
+    }
+   ],
+   "check": "e8732eced1b35582"
+  }
+ }
+}

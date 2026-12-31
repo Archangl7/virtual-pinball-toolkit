@@ -1,0 +1,371 @@
+{
+  "format": "tablemaker-layout/1",
+  "table": {
+    "width": 952,
+    "height": 2164,
+    "playfield_material": "Whitewood Maple",
+    "mirror_x": 426,
+    "name": "blank",
+    "title": "blank"
+  },
+  "materials": [
+    {
+      "stock": "Metal"
+    },
+    {
+      "stock": "Plastic"
+    },
+    {
+      "stock": "Plastic White"
+    },
+    {
+      "stock": "Red Rubber"
+    },
+    {
+      "name": "Whitewood Maple",
+      "base": "Playfield",
+      "color": "#d0ac7b"
+    },
+    {
+      "name": "Rail Charcoal",
+      "base": "Playfield",
+      "color": "#243142"
+    },
+    {
+      "name": "Sling Rubber",
+      "base": "Red Rubber",
+      "color": "#793b37"
+    },
+    {
+      "name": "Drain Rim",
+      "base": "Playfield",
+      "color": "#323139"
+    },
+    {
+      "name": "Cap Blue",
+      "base": "Plastic White",
+      "color": "#2f6fd8"
+    },
+    {
+      "name": "Cap Red",
+      "base": "Plastic White",
+      "color": "#d8352a"
+    },
+    {
+      "name": "Cap Orange",
+      "base": "Plastic White",
+      "color": "#f28c1c"
+    }
+  ],
+  "walls": [
+    {
+      "name": "OuterRail1",
+      "points": [
+        [
+          32,
+          2164
+        ],
+        [
+          32,
+          156
+        ],
+        [
+          12,
+          152
+        ],
+        [
+          12,
+          2164
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail2",
+      "points": [
+        [
+          32,
+          156
+        ],
+        [
+          53,
+          100
+        ],
+        [
+          36,
+          85
+        ],
+        [
+          12,
+          152
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail3",
+      "points": [
+        [
+          53,
+          100
+        ],
+        [
+          104,
+          54
+        ],
+        [
+          95,
+          34
+        ],
+        [
+          36,
+          85
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail4",
+      "points": [
+        [
+          104,
+          54
+        ],
+        [
+          163,
+          37
+        ],
+        [
+          161,
+          16
+        ],
+        [
+          95,
+          34
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail5",
+      "points": [
+        [
+          163,
+          37
+        ],
+        [
+          802,
+          37
+        ],
+        [
+          809,
+          16
+        ],
+        [
+          161,
+          16
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail6",
+      "points": [
+        [
+          802,
+          37
+        ],
+        [
+          862,
+          57
+        ],
+        [
+          872,
+          36
+        ],
+        [
+          809,
+          16
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail7",
+      "points": [
+        [
+          862,
+          57
+        ],
+        [
+          914,
+          95
+        ],
+        [
+          930,
+          74
+        ],
+        [
+          872,
+          36
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail8",
+      "points": [
+        [
+          914,
+          95
+        ],
+        [
+          931,
+          136
+        ],
+        [
+          950,
+          121
+        ],
+        [
+          930,
+          74
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail9",
+      "points": [
+        [
+          931,
+          136
+        ],
+        [
+          931,
+          2164
+        ],
+        [
+          950,
+          2164
+        ],
+        [
+          950,
+          121
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "LowerStop",
+      "points": [
+        [
+          12,
+          2164
+        ],
+        [
+          950,
+          2164
+        ],
+        [
+          950,
+          2130
+        ],
+        [
+          12,
+          2130
+        ]
+      ],
+      "height": 56,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "ShooterDivider",
+      "points": [
+        [
+          821,
+          2136
+        ],
+        [
+          853,
+          2136
+        ],
+        [
+          853,
+          50
+        ],
+        [
+          837,
+          40
+        ],
+        [
+          821,
+          40
+        ]
+      ],
+      "height": 52,
+      "material": "Rail Charcoal",
+      "visible": true
+    }
+  ],
+  "shooter": {
+    "release": {
+      "x": 892,
+      "y": 1935
+    },
+    "plunger": {
+      "x": 892,
+      "y": 2114,
+      "stroke": 108,
+      "park_position": 0.2,
+      "speed_pull": 0.8,
+      "speed_fire": 160,
+      "material": "Metal"
+    }
+  },
+  "flipper_assembly": {
+    "center_x": 426,
+    "flipper_y": 1720,
+    "pivot_offset": 155,
+    "length": 116,
+    "left_wall_x": 32,
+    "right_wall_x": 820,
+    "bottom_y": 2134,
+    "drain_y": 2081
+  },
+  "tests": {
+    "sweep": {
+      "shots": 20,
+      "seed": 7
+    },
+    "launch": {
+      "power": [
+        100,
+        92,
+        85,
+        75,
+        50
+      ],
+      "repeats": 3
+    }
+  }
+}

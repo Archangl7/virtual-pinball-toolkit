@@ -1,0 +1,92 @@
+{
+  "about": "EXAMPLE ONLY, one real cabinet. Copy this file, describe your own cabinet and start the server with --cabinet yours.json. This cabinet: Teensy outputs in config 30, solenoids and shaker in config 120. INI paths are the staged copies. place = where the page draws the toy.",
+  "table": "vpinscratch_ex01",
+  "events": "DOF/config/whitewood/events.json",
+  "gif": "DOF/config/vpinscratch_ex01.gif",
+  "shapesDir": "D:/Config",
+  "brightness": 40,
+  "toys": [
+    {
+      "name": "HD matrix",
+      "ini": "DOF/config/directoutputconfig30.ini",
+      "output": 13,
+      "w": 96,
+      "h": 16,
+      "place": "matrix"
+    },
+    {
+      "name": "Speaker strip",
+      "ini": "DOF/config/directoutputconfig30.ini",
+      "output": 10,
+      "w": 1,
+      "h": 92,
+      "place": "speaker"
+    },
+    {
+      "name": "PF back 32x8",
+      "ini": "DOF/config/directoutputconfig30.ini",
+      "output": 7,
+      "w": 32,
+      "h": 8,
+      "place": "back"
+    },
+    {
+      "name": "PF left strip",
+      "ini": "DOF/config/directoutputconfig30.ini",
+      "output": 1,
+      "w": 1,
+      "h": 144,
+      "place": "left"
+    },
+    {
+      "name": "PF right strip",
+      "ini": "DOF/config/directoutputconfig30.ini",
+      "output": 4,
+      "w": 1,
+      "h": 144,
+      "place": "right"
+    },
+    {
+      "name": "Shaker",
+      "ini": "DOF/config/directoutputconfig120.ini",
+      "column": 1,
+      "place": "solenoid"
+    },
+    {
+      "name": "Front left",
+      "ini": "DOF/config/directoutputconfig120.ini",
+      "column": 2,
+      "place": "solenoid"
+    },
+    {
+      "name": "Middle left",
+      "ini": "DOF/config/directoutputconfig120.ini",
+      "column": 3,
+      "place": "solenoid"
+    },
+    {
+      "name": "Back left",
+      "ini": "DOF/config/directoutputconfig120.ini",
+      "column": 4,
+      "place": "solenoid"
+    },
+    {
+      "name": "Front right",
+      "ini": "DOF/config/directoutputconfig120.ini",
+      "column": 5,
+      "place": "solenoid"
+    },
+    {
+      "name": "Middle right",
+      "ini": "DOF/config/directoutputconfig120.ini",
+      "column": 6,
+      "place": "solenoid"
+    },
+    {
+      "name": "Back right",
+      "ini": "DOF/config/directoutputconfig120.ini",
+      "column": 7,
+      "place": "solenoid"
+    }
+  ]
+}

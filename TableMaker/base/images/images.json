@@ -1,0 +1,6 @@
+[
+  { "name": "ball_HDR", "path": "ball_HDR.hdr", "alpha_test_value": 1, "is_opaque": true, "is_signed": false },
+  { "name": "Scratches", "path": "Scratches.png", "alpha_test_value": 128, "is_signed": false },
+  { "name": "environment_shiny3blur4", "path": "environment_shiny3blur4.hdr", "alpha_test_value": 1, "is_opaque": true, "is_signed": false },
+  { "name": "ColorGradeLUT256x16_ConSat", "path": "ColorGradeLUT256x16_ConSat.png", "alpha_test_value": 128, "is_signed": false }
+]

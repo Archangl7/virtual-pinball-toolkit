@@ -1,0 +1,1085 @@
+{
+  "format": "tablemaker-layout/1",
+  "table": {
+    "name": "example_table",
+    "title": "Toolkit example table",
+    "output": "example_table.vpx",
+    "width": 952,
+    "height": 2164,
+    "playfield_material": "Whitewood Maple",
+    "mirror_x": 426,
+    "description": "A small complete table: pop bumpers, drop targets, top lanes, ramps and a looping wire ramp. Copy it to start your own."
+  },
+  "materials": [
+    {
+      "stock": "Metal"
+    },
+    {
+      "stock": "Plastic"
+    },
+    {
+      "stock": "Plastic White"
+    },
+    {
+      "stock": "Red Rubber"
+    },
+    {
+      "name": "Whitewood Maple",
+      "base": "Playfield",
+      "color": "#d0ac7b"
+    },
+    {
+      "name": "Rail Charcoal",
+      "base": "Playfield",
+      "color": "#243142"
+    },
+    {
+      "name": "Sling Rubber",
+      "base": "Red Rubber",
+      "color": "#793b37"
+    },
+    {
+      "name": "Drain Rim",
+      "base": "Playfield",
+      "color": "#323139"
+    },
+    {
+      "name": "Cap Blue",
+      "base": "Plastic White",
+      "color": "#2f6fd8"
+    },
+    {
+      "name": "Cap Red",
+      "base": "Plastic White",
+      "color": "#d8352a"
+    },
+    {
+      "name": "Cap Orange",
+      "base": "Plastic White",
+      "color": "#f28c1c"
+    }
+  ],
+  "walls": [
+    {
+      "name": "OuterRail1",
+      "points": [
+        [
+          32,
+          2164
+        ],
+        [
+          32,
+          156
+        ],
+        [
+          12,
+          152
+        ],
+        [
+          12,
+          2164
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail2",
+      "points": [
+        [
+          32,
+          156
+        ],
+        [
+          53,
+          100
+        ],
+        [
+          36,
+          85
+        ],
+        [
+          12,
+          152
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail3",
+      "points": [
+        [
+          53,
+          100
+        ],
+        [
+          104,
+          54
+        ],
+        [
+          95,
+          34
+        ],
+        [
+          36,
+          85
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail4",
+      "points": [
+        [
+          104,
+          54
+        ],
+        [
+          163,
+          37
+        ],
+        [
+          161,
+          16
+        ],
+        [
+          95,
+          34
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail5",
+      "points": [
+        [
+          163,
+          37
+        ],
+        [
+          802,
+          37
+        ],
+        [
+          809,
+          16
+        ],
+        [
+          161,
+          16
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail6",
+      "points": [
+        [
+          802,
+          37
+        ],
+        [
+          862,
+          57
+        ],
+        [
+          872,
+          36
+        ],
+        [
+          809,
+          16
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail7",
+      "points": [
+        [
+          862,
+          57
+        ],
+        [
+          914,
+          95
+        ],
+        [
+          930,
+          74
+        ],
+        [
+          872,
+          36
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail8",
+      "points": [
+        [
+          914,
+          95
+        ],
+        [
+          931,
+          136
+        ],
+        [
+          950,
+          121
+        ],
+        [
+          930,
+          74
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "OuterRail9",
+      "points": [
+        [
+          931,
+          136
+        ],
+        [
+          931,
+          2164
+        ],
+        [
+          950,
+          2164
+        ],
+        [
+          950,
+          121
+        ]
+      ],
+      "height": 75,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "LowerStop",
+      "points": [
+        [
+          12,
+          2164
+        ],
+        [
+          950,
+          2164
+        ],
+        [
+          950,
+          2130
+        ],
+        [
+          12,
+          2130
+        ]
+      ],
+      "height": 56,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "ShooterDivider",
+      "points": [
+        [
+          821,
+          2136
+        ],
+        [
+          853,
+          2136
+        ],
+        [
+          853,
+          50
+        ],
+        [
+          837,
+          40
+        ],
+        [
+          821,
+          40
+        ]
+      ],
+      "height": 52,
+      "material": "Rail Charcoal",
+      "visible": true
+    },
+    {
+      "name": "LeftBankWall",
+      "points": [
+        [
+          55,
+          835
+        ],
+        [
+          69,
+          835
+        ],
+        [
+          69,
+          1235
+        ],
+        [
+          55,
+          1235
+        ]
+      ],
+      "height": 50
+    },
+    {
+      "name": "RightBankWall",
+      "points": [
+        [
+          778,
+          845
+        ],
+        [
+          821,
+          805
+        ],
+        [
+          821,
+          1250
+        ],
+        [
+          778,
+          1250
+        ]
+      ],
+      "height": 50
+    },
+    {
+      "name": "LaneGuide1",
+      "points": [
+        [
+          186,
+          292
+        ],
+        [
+          196,
+          295
+        ],
+        [
+          167,
+          401
+        ],
+        [
+          158,
+          398
+        ]
+      ],
+      "height": 40
+    },
+    {
+      "name": "LaneGuide2",
+      "points": [
+        [
+          259,
+          311
+        ],
+        [
+          268,
+          314
+        ],
+        [
+          240,
+          420
+        ],
+        [
+          230,
+          418
+        ]
+      ],
+      "height": 40
+    },
+    {
+      "name": "LaneGuide3",
+      "points": [
+        [
+          331,
+          331
+        ],
+        [
+          341,
+          333
+        ],
+        [
+          312,
+          440
+        ],
+        [
+          303,
+          437
+        ]
+      ],
+      "height": 40
+    },
+    {
+      "name": "LaneGuide4",
+      "points": [
+        [
+          404,
+          350
+        ],
+        [
+          413,
+          353
+        ],
+        [
+          385,
+          459
+        ],
+        [
+          375,
+          457
+        ]
+      ],
+      "height": 40
+    },
+    {
+      "name": "LaneGuide5",
+      "points": [
+        [
+          476,
+          370
+        ],
+        [
+          486,
+          372
+        ],
+        [
+          457,
+          479
+        ],
+        [
+          448,
+          476
+        ]
+      ],
+      "height": 40
+    },
+    {
+      "name": "LaneGuide6",
+      "points": [
+        [
+          549,
+          389
+        ],
+        [
+          558,
+          392
+        ],
+        [
+          530,
+          498
+        ],
+        [
+          520,
+          495
+        ]
+      ],
+      "height": 40
+    },
+    {
+      "name": "CenterLeftCap",
+      "points": [
+        [
+          293,
+          1088
+        ],
+        [
+          284,
+          1040
+        ],
+        [
+          251,
+          1077
+        ]
+      ],
+      "height": 50
+    },
+    {
+      "name": "CenterRightCap",
+      "points": [
+        [
+          363,
+          1088
+        ],
+        [
+          372,
+          1040
+        ],
+        [
+          405,
+          1077
+        ]
+      ],
+      "height": 50
+    }
+  ],
+  "bumpers": [
+    {
+      "name": "Bumper1",
+      "x": 264,
+      "y": 633,
+      "cap_material": "Cap Blue"
+    },
+    {
+      "name": "Bumper2",
+      "x": 392,
+      "y": 789,
+      "cap_material": "Cap Red"
+    },
+    {
+      "name": "Bumper3",
+      "x": 504,
+      "y": 948,
+      "cap_material": "Cap Orange"
+    }
+  ],
+  "targets": [
+    {
+      "name": "CenterLeft",
+      "x": 256,
+      "y": 1090,
+      "rotation": -22,
+      "score": 500
+    },
+    {
+      "name": "CenterRight",
+      "x": 400,
+      "y": 1090,
+      "rotation": 22,
+      "score": 500,
+      "test": {
+        "from": [
+          377,
+          1148
+        ],
+        "velocity": [
+          4.5,
+          -11.1
+        ]
+      }
+    }
+  ],
+  "rollovers": [
+    {
+      "name": "TopLane1",
+      "x": 212,
+      "y": 361,
+      "test": {
+        "from": [
+          191,
+          438
+        ],
+        "velocity": [
+          2.3,
+          -8.7
+        ]
+      }
+    },
+    {
+      "name": "TopLane2",
+      "x": 284,
+      "y": 380,
+      "test": {
+        "from": [
+          263,
+          457
+        ],
+        "velocity": [
+          2.3,
+          -8.7
+        ]
+      }
+    },
+    {
+      "name": "TopLane3",
+      "x": 357,
+      "y": 400,
+      "test": {
+        "from": [
+          336,
+          477
+        ],
+        "velocity": [
+          2.3,
+          -8.7
+        ]
+      }
+    },
+    {
+      "name": "TopLane4",
+      "x": 429,
+      "y": 419,
+      "test": {
+        "from": [
+          408,
+          496
+        ],
+        "velocity": [
+          2.3,
+          -8.7
+        ]
+      }
+    },
+    {
+      "name": "TopLane5",
+      "x": 502,
+      "y": 439,
+      "test": {
+        "from": [
+          481,
+          516
+        ],
+        "velocity": [
+          2.3,
+          -8.7
+        ]
+      }
+    },
+    {
+      "name": "LeftOutlane",
+      "x": 62,
+      "y": 1480
+    },
+    {
+      "name": "LeftInlane",
+      "x": 131,
+      "y": 1480
+    },
+    {
+      "name": "RightInlane",
+      "x": 721,
+      "y": 1480
+    },
+    {
+      "name": "RightOutlane",
+      "x": 790,
+      "y": 1480
+    }
+  ],
+  "switch_sets": [
+    {
+      "name": "TopLanes",
+      "members": [
+        "TopLane1",
+        "TopLane2",
+        "TopLane3",
+        "TopLane4",
+        "TopLane5"
+      ],
+      "bonus": 500
+    }
+  ],
+  "drop_banks": [
+    {
+      "name": "LeftUpper",
+      "from": [
+        62,
+        1013
+      ],
+      "to": [
+        62,
+        857
+      ],
+      "letters": "123",
+      "facing_point": [
+        426,
+        1000
+      ],
+      "stall_ms": 1200,
+      "stall_area": [
+        45,
+        850,
+        135,
+        1020
+      ]
+    },
+    {
+      "name": "LeftLower",
+      "from": [
+        62,
+        1188
+      ],
+      "to": [
+        62,
+        1021
+      ],
+      "letters": "123",
+      "facing_point": [
+        426,
+        1000
+      ],
+      "stall_ms": 1200,
+      "stall_area": [
+        45,
+        1015,
+        135,
+        1195
+      ]
+    },
+    {
+      "name": "RightUpper",
+      "from": [
+        785,
+        868
+      ],
+      "to": [
+        785,
+        1032
+      ],
+      "letters": "123",
+      "facing_point": [
+        426,
+        1000
+      ],
+      "stall_ms": 1200,
+      "stall_area": [
+        715,
+        860,
+        805,
+        1040
+      ]
+    },
+    {
+      "name": "RightLower",
+      "from": [
+        785,
+        1040
+      ],
+      "to": [
+        785,
+        1204
+      ],
+      "letters": "123",
+      "facing_point": [
+        426,
+        1000
+      ],
+      "stall_ms": 1200,
+      "stall_area": [
+        715,
+        1033,
+        805,
+        1212
+      ]
+    },
+    {
+      "name": "LeftStars",
+      "from": [
+        123,
+        1290
+      ],
+      "to": [
+        302,
+        1162
+      ],
+      "count": 2,
+      "image": "symbol_star",
+      "offset": 0,
+      "score": 250,
+      "facing_point": [
+        426,
+        1720
+      ]
+    },
+    {
+      "name": "RightStars",
+      "from": [
+        729,
+        1290
+      ],
+      "to": [
+        550,
+        1162
+      ],
+      "count": 2,
+      "image": "symbol_star",
+      "offset": 0,
+      "score": 250,
+      "facing_point": [
+        426,
+        1720
+      ]
+    }
+  ],
+  "shooter": {
+    "release": {
+      "x": 892,
+      "y": 1935
+    },
+    "plunger": {
+      "x": 892,
+      "y": 2114,
+      "stroke": 108,
+      "park_position": 0.2,
+      "speed_pull": 0.8,
+      "speed_fire": 160,
+      "material": "Metal"
+    }
+  },
+  "flipper_assembly": {
+    "center_x": 426,
+    "flipper_y": 1720,
+    "pivot_offset": 155,
+    "length": 116,
+    "left_wall_x": 32,
+    "right_wall_x": 820,
+    "bottom_y": 2134,
+    "drain_y": 2081
+  },
+  "tests": {
+    "paths": [
+      {
+        "name": "up the left into the blue bumper",
+        "from": [
+          264,
+          900
+        ],
+        "velocity": [
+          0,
+          -16
+        ],
+        "ms": 1500,
+        "expect": "Bumper1"
+      },
+      {
+        "name": "up the middle into the orange bumper",
+        "from": [
+          504,
+          1200
+        ],
+        "velocity": [
+          0,
+          -16
+        ],
+        "ms": 1500,
+        "expect": "Bumper3"
+      }
+    ],
+    "sweep": {
+      "shots": 20,
+      "seed": 7
+    },
+    "launch": {
+      "power": [
+        100,
+        92,
+        85,
+        75,
+        50
+      ],
+      "repeats": 3
+    }
+  },
+  "discs": [
+    {
+      "name": "LaneDisc",
+      "x": 424,
+      "y": 240,
+      "radius": 38
+    }
+  ],
+  "gates": [
+    {
+      "name": "LeftOutlaneGate",
+      "pivot": [
+        97,
+        1385
+      ],
+      "length": 100,
+      "closed_angle": -40,
+      "open_angle": 0,
+      "open_after_points": 10000,
+      "test": {
+        "from": [
+          64,
+          1290
+        ],
+        "velocity": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "name": "RightOutlaneGate",
+      "pivot": [
+        755,
+        1385
+      ],
+      "length": 100,
+      "closed_angle": 40,
+      "open_angle": 0,
+      "open_after_points": 10000,
+      "test": {
+        "from": [
+          800,
+          1282
+        ],
+        "velocity": [
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "wireforms": [
+    {
+      "name": "Habitrail",
+      "fed_by": "plunger",
+      "path": [
+        [
+          892,
+          820,
+          0
+        ],
+        [
+          892,
+          600,
+          null
+        ],
+        [
+          892,
+          420,
+          null
+        ],
+        [
+          888,
+          300,
+          null
+        ],
+        [
+          872,
+          200,
+          null
+        ],
+        [
+          835,
+          132,
+          null
+        ],
+        [
+          775,
+          94,
+          120
+        ],
+        [
+          700,
+          86,
+          124
+        ],
+        [
+          630,
+          90,
+          124
+        ],
+        [
+          578,
+          116,
+          122
+        ],
+        [
+          552,
+          168,
+          null
+        ],
+        [
+          570,
+          224,
+          null
+        ],
+        [
+          625,
+          254,
+          null
+        ],
+        [
+          685,
+          247,
+          null
+        ],
+        [
+          722,
+          203,
+          null
+        ],
+        [
+          726,
+          150,
+          58
+        ],
+        [
+          702,
+          114,
+          54
+        ],
+        [
+          655,
+          90,
+          null
+        ],
+        [
+          590,
+          82,
+          null
+        ],
+        [
+          520,
+          86,
+          null
+        ],
+        [
+          462,
+          104,
+          null
+        ],
+        [
+          434,
+          136,
+          null
+        ],
+        [
+          424,
+          175,
+          50
+        ]
+      ],
+      "test": {
+        "speeds": [
+          44
+        ],
+        "probe_speeds": [
+          36
+        ]
+      },
+      "entry_width": 74
+    }
+  ]
+}
