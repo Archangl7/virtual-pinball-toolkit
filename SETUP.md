@@ -4,21 +4,34 @@ Windows 10 or 11.
 
 ## The short way
 
-1. Install Visual Pinball X and download the VPW example table (links below). You may have both already.
-2. Double-click `setup.cmd` in the toolkit folder.
+1. Install Visual Pinball X 10.8 or newer (link below), if you don't have it yet.
+2. Get the VPW example table from its [download page on VPUniverse](https://vpuniverse.com/files/file/7787-vpin-workshop-example-resource-table/). **Sign in to VPUniverse or create a free account first; you can't download without one.** Unzip it in your Downloads folder.
+3. Double-click `setup.cmd` in the toolkit folder. It looks for `Example Table VPW 1.7.vpx` in the toolkit folder, Downloads, the Desktop and Visual Pinball's Tables folder.
 
-It shows what you have and what is missing, asks before it gets anything, and brings in the Visual Pinball and VPW parts from your own copies by itself. Run it again whenever you like. The rest of this page is the same by hand.
+Saved the VPW table somewhere else? Open PowerShell in the toolkit folder and tell setup where it is:
+
+```powershell
+.\setup.cmd -Vpw "C:\your folder\Example Table VPW 1.7.vpx"
+```
+
+It shows what you have and what is missing, asks before it gets anything, and brings in the Visual Pinball and VPW parts from your own copies by itself. Run it again whenever you like.
+
+"Ready to build" means a basic table can be built. B2S Server and FlexDMD get their own lines: without them a table still builds and plays, but without a backglass or score display.
+
+The rest of this page is the same by hand.
 
 ## Install
 
 | What | Where from | Notes |
 | --- | --- | --- |
-| Visual Pinball X 10.8 | [vpinball releases](https://github.com/vpinball/vpinball/releases) | With B2S Server and FlexDMD for the backglass and score display. |
+| Visual Pinball X 10.8 or newer | [vpinball releases](https://github.com/vpinball/vpinball/releases) | Setup checks the version. |
+| B2S Server | [b2s-backglass releases](https://github.com/vpinball/b2s-backglass/releases) | For the backglass. Not needed to build. |
+| FlexDMD | [flexdmd releases](https://github.com/vbousquet/flexdmd/releases) | For the score display. Not needed to build. |
 | Node.js 22 or newer | [nodejs.org](https://nodejs.org) | Runs the builder. |
 | vpxtool 0.40.3 | [vpxtool releases](https://github.com/francisdb/vpxtool/releases) | Put `vpxtool.exe` in `tools\vpxtool\`. |
 | Blender 4.2 (optional) | [blender.org](https://www.blender.org/download/lts/4-2/) | Only for baking light. Unpack the portable zip into `tools\`, so that `tools\blender-4.2...\blender.exe` exists. |
 | Python 3 with Pillow and numpy | [python.org](https://www.python.org) | Draws the pictures. `pip install pillow numpy` |
-| VPW Example Table 1.7.1 | VPUniverse, file 7787 | Unzip it anywhere. The toolkit only reads it. |
+| VPW Example Table 1.7.1 | [VPUniverse download page](https://vpuniverse.com/files/file/7787-vpin-workshop-example-resource-table/) | Sign in or create a free account first. Unzip it: you need `Example Table VPW 1.7.vpx`. The toolkit only reads it. |
 | PinUP Player (optional) | [nailbuster.com](https://www.nailbuster.com/wikipinup) | Only for PuP packs. |
 
 ## Fetch the VPW parts (once)

@@ -18,17 +18,18 @@ What it helps with:
 
 The toolkit works with what you already have installed. It contains no one else's tables, sounds or programs.
 
-- **Visual Pinball X 10.8**, with B2S Server and FlexDMD. The basic table parts are made from the example tables that come with it.
-- **The VPW Example Table**, a free download from VPUniverse. The physics and sounds come from your own copy.
+- **Visual Pinball X 10.8 or newer.** The basic table parts are made from the example tables that come with it.
+- **The VPW Example Table**: [download page on VPUniverse](https://vpuniverse.com/files/file/7787-vpin-workshop-example-resource-table/). It's free, but you must sign in to VPUniverse or create a free account before you can download it. Unzip it; setup looks for `Example Table VPW 1.7.vpx`. The physics and sounds come from your own copy.
+- **B2S Server** for the backglass and **FlexDMD** for the score display. You can build and play a basic table without them, but those screens stay empty, and the test run checks both.
 - **PinUP Player (Popper)**, only if you want to make PuP packs.
 
-`setup.cmd` checks this and tells you what is missing. Links: [SETUP.md](SETUP.md).
+`setup.cmd` checks each of these, including the Visual Pinball version, and shows B2S Server and FlexDMD separately. It says "Ready to build" when a basic table can be built, and names any missing backglass or DMD support below that. More links: [SETUP.md](SETUP.md).
 
 ## What's inside
 
 | Part | What it does |
 | --- | --- |
-| `Table Builder.cmd` | A first version of a drag-and-drop screen for making a table: bumpers, targets, posts and walls. Ramps, lights and rules are not in it yet. |
+| `Table Builder.cmd` | A first version of a drag-and-drop screen for making a table: bumpers, targets, posts and walls. Flippers, ramps, lights and rules can't be edited in it yet. |
 | `TableMaker/generate.cjs` | Builds a `.vpx`, a backglass and a test copy from a layout. Refuses to build when it finds ball traps. |
 | `TableMaker/tools/test-table.ps1` | Builds, runs the test copy in VPX, checks the result and prints a short report. |
 | `TableMaker/tools/preview.py` | Draws the table from above, with a grid to sketch on. |
