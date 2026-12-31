@@ -8,7 +8,7 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
 const { spawn, execFile } = require('node:child_process');
 const TM = path.resolve(__dirname, '..'), ROOT = path.resolve(TM, '..'), TABLES = path.join(TM, 'tables');
 const B = require('../lib/build.cjs'), CFG = require('../lib/config.cjs');
-const { validate } = require('../lib/validate.cjs'), { geocheck } = require('../lib/geocheck.cjs');
+const { validate } = require('../lib/validate.cjs'), { geocheck } = require('../lib/geocheck.cjs'), { laneCheck } = require('../lib/lanecheck.cjs');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const PORT = +arg('--port', 8770);
 const NAME = /^[a-z][a-z0-9_]{0,23}$/;
@@ -39,7 +39,7 @@ function check(layout) {
     for (const k of ['walls', 'slingshots', 'flippers']) fixed[k] = L[k].filter((c) => !had.has(c.name)); // made by the flipper macro and mirrors
     fixed.drain = L.drain;
     const r = geocheck(B.allItems(L), { width: L.table.width ?? 952, height: L.table.height, drain: { x: L.drain.x, y: L.drain.y, radius: L.drain.radius ?? 54 }, plunger: { x: L.shooter.plunger.x, y: L.shooter.plunger.y }, flipperY: Math.max(...L.flippers.map((c) => c.y)) });
-    errors.push(...r.errors); warnings = r.warnings;
+    errors.push(...r.errors, ...laneCheck(B.allItems(L), { width: L.table.width ?? 952, height: L.table.height, release: L.shooter.release })); warnings = r.warnings;
   }
   return { errors, warnings, fixed };
 }

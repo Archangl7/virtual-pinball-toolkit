@@ -76,6 +76,7 @@ TableMaker/lib/gems.cjs
 TableMaker/lib/geocheck.cjs
 TableMaker/lib/geometry.cjs
 TableMaker/lib/json.cjs
+TableMaker/lib/lanecheck.cjs
 TableMaker/lib/lifts.cjs
 TableMaker/lib/lock.cjs
 TableMaker/lib/names.cjs
